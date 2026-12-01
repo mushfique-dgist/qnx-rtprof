@@ -1,0 +1,10 @@
+build/
+*.o
+*.a
+*.ifs
+*.mp4
+*.log
+submission_assets/
+DEVPOST_SUBMISSION_PACK.md
+.vscode/
+.DS_Store
