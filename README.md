@@ -81,26 +81,3 @@ make linux-test
 ./build/rtprof resmgr --mount /dev/rtprof &
 cat /dev/rtprof
 ```
-
----
-
-## Devpost Submission Checklist
-
-- **Title:** `rtprof` — Deterministic IPC & `/dev/rtprof` Resource Manager Latency Profiler for QNX 8.0
-- **Tagline:** Sub-microsecond QNX Neutrino `MsgSend`/Pulse HDR latency profiler, priority-inheritance comparator, and `/dev/rtprof` telemetry node in ~18 KB of fixed memory.
-- **Categories:**
-  - **Primary Category:** Developer Tooling & Host Tools (\$4,000)
-  - **Bonus Field (Codelab URL):** Link to `CODELAB.md` in the public GitHub repository (*Best Codelab / Tutorial*, \$3,500)
-  - **QNX-Specific Evidence:** `src/backend_qnx.cpp`, `qnx/rtprof.build`, `Makefile` (`q++ -Vgcc_ntox86_64`), and live QNX 8.0 QEMU logs (*Best Use of QNX-Specific Technologies*, \$3,500)
-- **Pre-Submit Checklist:**
-  - [ ] Push `qnx-2026` to a public GitHub repository with MIT `LICENSE` detected in the About sidebar
-  - [ ] Confirm **no license keys or private credentials** are present in repo history
-  - [ ] Record a public YouTube demo video (`<= 2:30`) using the script below and paste link on Devpost
-  - [ ] Paste `CODELAB.md` URL in the Devpost Codelab bonus field
-
-### 2.5-Minute YouTube Demo Script (`0:00 – 2:30`)
-- **`0:00 – 0:25` Problem & Architecture:** Show why real-time IPC fails at `p99`/`p99.9` and how `rtprof` pairs `ClockCycles()` + `SYSPAGE_ENTRY(qtime)` with an allocation-free 18 KB `HdrHistogram` and a `/dev/rtprof` Resource Manager.
-- **`0:25 – 0:55` Cross-Compile & IFS Build:** Run `source ~/qnx-sdp800/qnxsdp-env.sh && make qnx-ifs`, showing zero-warning `q++ -Vgcc_ntox86_64 -std=c++20` compilation and `mkifs` assembling `qnx-rtprof-x86_64.ifs` (4.4 MB).
-- **`0:55 – 1:45` Live QNX 8.0 Boot & Benchmarks:** Run `./scripts/run_qemu_qnx.sh`, highlight `QNX localhost 8.0.0`, `ALL RTPROF TESTS PASSED (5/5)`, `MsgSend` HDR histogram (`p50 11.95 us`, `p99 15.15 us`), `MsgSendPulse` JSON (`p50 7.45 us`), and `rtprof compare` side-by-side table.
-- **`1:45 – 2:15` `/dev/rtprof` Resource Manager & CI Gate:** Show `cat /dev/rtprof` serving live JSON over Neutrino's pathname space, and `rtprof bench --budget-p99-us` enforcing deterministic pass/fail exit codes.
-- **`2:15 – 2:30` Codelab & Wrap-up:** Show `CODELAB.md` and `make linux-test` host CI parity.
